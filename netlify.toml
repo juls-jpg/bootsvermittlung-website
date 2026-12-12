@@ -1,0 +1,20 @@
+# Einstellungen für Netlify
+# Die Website besteht nur aus fertigen Dateien – es gibt keinen Build-Schritt.
+
+[build]
+  publish = "website"
+
+# Sicherheits-Einstellungen für alle Seiten
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Schriften ändern sich nie – Browser dürfen sie lange zwischenspeichern
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
