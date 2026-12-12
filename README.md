@@ -20,8 +20,12 @@ Fragebogen (`fragebogen`) und Verkaufsanfrage (`verkauf`) laufen über Netlify F
 
 Bearbeitete Anfragen bitte in Netlify löschen – so steht es auch in der Datenschutzerklärung.
 
+## Domain
+
+Die Website läuft unter **meineersteyacht.de** (Domain bei IONOS, Website bei Netlify). Kontaktadresse: kontakt@meineersteyacht.de.
+
 ## Vor dem Start noch offen
 
-- Echte E-Mail-Adresse und Telefonnummer in `website/assets/site.js` eintragen
+- Telefonnummer in `website/assets/site.js` eintragen
 - Impressum und Datenschutz vervollständigen (gelb markierte Platzhalter) und rechtlich prüfen lassen
-- Eigene Domain bei Netlify verbinden
+- Domain bei Netlify eintragen und die DNS-Einträge bei IONOS setzen
