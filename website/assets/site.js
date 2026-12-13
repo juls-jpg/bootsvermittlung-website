@@ -1,8 +1,8 @@
 /* ===== Hier anpassen ===== */
 const SEITE = {
   email: "kontakt@haacker-bootsvermittlung.de",      // Ihre E-Mail-Adresse
-  telefon: "+49 000 0000000",            // so wird die Nummer angezeigt
-  telefonLink: "+490000000000",          // ohne Leerzeichen, für den Anruf-Link
+  telefon: "+49 1520 4629771",            // so wird die Nummer angezeigt
+  telefonLink: "+4915204629771",          // ohne Leerzeichen, für den Anruf-Link
   formularZiel: "/",                     // "/" = Versand über Netlify Forms – leer = Versand über das E-Mail-Programm
   maxFotoMB: 25,                         // größtes erlaubtes Foto (wird vor dem Senden verkleinert)
   maxDokumentMB: 5,                      // größte erlaubte Datei bei Unterlagen (PDF, Word, Excel)

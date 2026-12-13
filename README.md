@@ -26,6 +26,5 @@ Hauptadresse ist **meineersteyacht.de**; **haacker-bootsvermittlung.de** leitet 
 
 ## Vor dem Start noch offen
 
-- Telefonnummer in `website/assets/site.js` eintragen
-- Impressum und Datenschutz vervollständigen (gelb markierte Platzhalter) und rechtlich prüfen lassen
+- Datenschutz: Videodienst für begleitete Besichtigungen eintragen; Impressum um die Umsatzsteuer-ID ergänzen, sobald vorhanden; beides rechtlich prüfen lassen
 - Beide Domains bei Netlify eintragen (meineersteyacht.de als Hauptdomain, haacker-bootsvermittlung.de als Alias) und die DNS-Einträge bei IONOS setzen
