@@ -3,7 +3,7 @@ const SEITE = {
   email: "kontakt@haacker-bootsvermittlung.de",      // Ihre E-Mail-Adresse
   telefon: "+49 1520 4629771",            // so wird die Nummer angezeigt
   telefonLink: "+4915204629771",          // ohne Leerzeichen, für den Anruf-Link
-  formularZiel: "/",                     // "/" = Versand über Netlify Forms – leer = Versand über das E-Mail-Programm
+  formularZiel: "/",                     // "/" = Versand über Netlify Forms, leer = Versand über das E-Mail-Programm
   maxFotoMB: 25,                         // größtes erlaubtes Foto (wird vor dem Senden verkleinert)
   maxDokumentMB: 5,                      // größte erlaubte Datei bei Unterlagen (PDF, Word, Excel)
   maxGesamtMB: 7.5                       // alle Dateien einer Anfrage zusammen (Netlify erlaubt 8 MB pro Anfrage)
@@ -86,7 +86,7 @@ const SEITE = {
     p.classList.toggle('ist-zu-viel',gesamtZuGross(form));
     if(!SEITE.formularZiel||!b){p.textContent='';return;}
     p.textContent=gesamtZuGross(form)
-      ? 'Zusammen '+groesse(b)+' – möglich sind höchstens '+mb(SEITE.maxGesamtMB)+'. Bitte entfernen Sie einige Dateien. Unterlagen können Sie mir auch später per E-Mail schicken.'
+      ? 'Zusammen '+groesse(b)+'. Möglich sind höchstens '+mb(SEITE.maxGesamtMB)+'. Bitte entfernen Sie einige Dateien. Unterlagen können Sie mir auch später per E-Mail schicken.'
       : 'Zusammen '+groesse(b)+' von höchstens '+mb(SEITE.maxGesamtMB)+'.';
   };
   document.querySelectorAll('.ablage').forEach(z=>{
@@ -121,7 +121,7 @@ const SEITE = {
         if(!passt(f,input.accept)){probleme.push(f.name+' hat ein Format, das hier nicht passt.');continue;}
         if(f.size>grenze*1048576){probleme.push(f.name+' ist größer als '+grenze+' MB.');continue;}
         if(herkunft.includes(kennung)||neue.some(n=>n.kennung===kennung))continue;
-        if(auswahl.files.length+neue.length>=max){probleme.push('Höchstens '+max+' '+wort+' – '+f.name+' wurde nicht hinzugefügt.');continue;}
+        if(auswahl.files.length+neue.length>=max){probleme.push('Höchstens '+max+' '+wort+': '+f.name+' wurde nicht hinzugefügt.');continue;}
         neue.push({f,kennung});
       }
       if(neue.length){
@@ -142,7 +142,7 @@ const SEITE = {
   // Gemeinsame Formular-Logik
   function pruefe(bereich,fehler){
     const form=bereich.closest('form');
-    if(bereich.querySelector('.ablage.ist-beschaeftigt')){fehler.textContent='Einen Moment bitte – Ihre Fotos werden noch vorbereitet.';return false;}
+    if(bereich.querySelector('.ablage.ist-beschaeftigt')){fehler.textContent='Einen Moment bitte, Ihre Fotos werden noch vorbereitet.';return false;}
     if(bereich.querySelector('.ablage')&&gesamtZuGross(form)){fehler.textContent='Ihre Dateien sind zusammen zu groß zum Senden. Bitte entfernen Sie einige Dateien.';return false;}
     for(const f of bereich.querySelectorAll('[required]')){
       f.removeAttribute('aria-invalid');
@@ -173,8 +173,8 @@ const SEITE = {
     if(perMail){
       h.textContent='Fast geschafft'+(name?', '+name:'')+'!';
       fertig.querySelector('[data-fertig-text]').textContent= mitDateien
-        ? 'Ihr E-Mail-Programm öffnet sich mit Ihren Angaben. Bitte hängen Sie dort Ihre Fotos und Unterlagen an und senden Sie die E-Mail ab – dann melde ich mich bei Ihnen.'
-        : 'Ihr E-Mail-Programm öffnet sich mit Ihren Angaben. Bitte senden Sie die E-Mail dort ab – dann melde ich mich bei Ihnen.';
+        ? 'Ihr E-Mail-Programm öffnet sich mit Ihren Angaben. Bitte hängen Sie dort Ihre Fotos und Unterlagen an und senden Sie die E-Mail ab. Dann melde ich mich bei Ihnen.'
+        : 'Ihr E-Mail-Programm öffnet sich mit Ihren Angaben. Bitte senden Sie die E-Mail dort ab. Dann melde ich mich bei Ihnen.';
       fertig.querySelector('[data-mail-hilfe]').hidden=false;
     }else{
       h.textContent=form.dataset.gesendet+'. Danke'+(name?', '+name:'')+'!';
@@ -206,7 +206,7 @@ const SEITE = {
   }
   function perMail(form){
     const panel=form.closest('.bogen'), name=form.elements.namedItem('name').value.trim();
-    const text=zusammenfassung(form), betreff=form.dataset.betreff+' – '+name;
+    const text=zusammenfassung(form), betreff=form.dataset.betreff+': '+name;
     panel._text=text;
     window.location.href='mailto:'+SEITE.email+'?subject='+encodeURIComponent(betreff)+'&body='+encodeURIComponent(text);
     danke(panel,form,name,true);
@@ -216,9 +216,9 @@ const SEITE = {
     const ausweg=form.querySelector('.fb-ausweg'), name=form.elements.namedItem('name').value.trim();
     if(form.elements.namedItem('_gotcha').value){danke(panel,form,name,false);return;}
     if(!SEITE.formularZiel){perMail(form);return;}
-    if(form.querySelector('.ablage.ist-beschaeftigt')){fehler.textContent='Einen Moment bitte – Ihre Fotos werden noch vorbereitet.';return;}
+    if(form.querySelector('.ablage.ist-beschaeftigt')){fehler.textContent='Einen Moment bitte, Ihre Fotos werden noch vorbereitet.';return;}
     if(gesamtZuGross(form)){fehler.textContent='Ihre Dateien sind zusammen zu groß zum Senden. Bitte gehen Sie zurück und entfernen Sie einige Dateien.';return;}
-    const text=zusammenfassung(form), betreff=form.dataset.betreff+' – '+name;
+    const text=zusammenfassung(form), betreff=form.dataset.betreff+': '+name;
     const alt=knopfSenden.textContent; knopfSenden.disabled=true; knopfSenden.textContent='Wird gesendet …'; fehler.textContent=''; if(ausweg)ausweg.hidden=true;
     try{
       const daten=formularDaten(form,text,betreff);
@@ -279,7 +279,7 @@ const SEITE = {
   if(typeof PARTNER!=='undefined'){
     const neu=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
     const sicher=u=>typeof u==='string'&&/^https:\/\//.test(u);
-    const aussen=(cls,text,url,name)=>{const a=neu('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',text+(name?' – '+name:'')+' (öffnet eine neue Seite)');return a;};
+    const aussen=(cls,text,url,name)=>{const a=neu('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',text+(name?': '+name:'')+' (öffnet eine neue Seite)');return a;};
     const SIEGEL_MINI='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#0B1F3A" stroke="#C9A24A" stroke-width="1.5"/><circle cx="12" cy="12" r="8" fill="none" stroke="#C9A24A" stroke-width=".6"/><path d="M8 12.3l2.6 2.6L16.2 9.3" fill="none" stroke="#E6CB85" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.querySelectorAll('.partnerliste').forEach(box=>{
       const art=box.dataset.art, eintraege=PARTNER[art]||[], leer=box.parentElement.querySelector('.partner-leer');

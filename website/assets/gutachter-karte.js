@@ -1,4 +1,4 @@
-/* Interaktive Gutachter-Karte für Europa – Zoomen, Verschieben, Filtern */
+/* Interaktive Gutachter-Karte für Europa: Zoomen, Verschieben, Filtern */
 (function(){
   const gk=document.querySelector('.gutachter-karte'); if(!gk) return;
   const buehne=gk.querySelector('.gk-buehne');
@@ -47,7 +47,7 @@
   const gleich={};
   const daten=(typeof GUTACHTER!=='undefined'?GUTACHTER:[]).map((g,i)=>{
     const o=orte[g.ort], pos=(g.lat!=null&&g.lon!=null)?[g.lat,g.lon]:o;
-    if(!pos){console.warn('Gutachter-Karte: Ort nicht gefunden –',g.name,g.ort);return null;}
+    if(!pos){console.warn('Gutachter-Karte: Ort nicht gefunden:',g.name,g.ort);return null;}
     let [x,y]=proj(pos[0],pos[1]);
     const n=gleich[pos.join()]=(gleich[pos.join()]||0)+1;
     if(n>1){const a=(n-2)*2.4;x+=Math.cos(a)*4;y+=Math.sin(a)*4;}
@@ -88,7 +88,7 @@
         e.addEventListener('click',()=>{if(!gezogen)waehle(g.nr,true);});
       }else{
         e=el('button','gk-gruppe',String(c.m.length)); e.type='button';
-        e.setAttribute('aria-label',c.m.length+' Gutachter in dieser Gegend – heranzoomen');
+        e.setAttribute('aria-label',c.m.length+' Gutachter in dieser Gegend. Zum Heranzoomen klicken');
         if(c.m.some(g=>g.nr===gewaehlt))e.classList.add('ist-gewaehlt');
         e.addEventListener('click',()=>{if(!gezogen)passeAn(c.m,true,MIN_W);});
       }
@@ -196,7 +196,7 @@
       if(g.sprachen)det.appendChild(el('p','gk-zeile','Sprachen: '+g.sprachen));
       if(g.reviere)det.appendChild(el('p','gk-zeile','Reviere: '+g.reviere));
       if(g.web&&/^https?:\/\//.test(g.web)){const a=el('a','gk-web','Website');a.href=g.web;a.target='_blank';a.rel='noopener';det.appendChild(a);}
-      det.appendChild(el('p','gk-hinweis','Beauftragt wird über mich – ich stimme den Prüfumfang mit dem Gutachter ab.'));
+      det.appendChild(el('p','gk-hinweis','Beauftragt wird über mich. Ich stimme den Prüfumfang mit dem Gutachter ab.'));
       li.append(kopf,det); liste.appendChild(li);
     });
   }

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Gutachter-Karte für Europa – hier tragen Sie Ihre Gutachter ein
+   Gutachter-Karte für Europa: Hier tragen Sie Ihre Gutachter ein
    ---------------------------------------------------------------------
    Nur Sachverständige eintragen, die alle Ihre Standards erfüllen und
    zugestimmt haben, auf der Website genannt zu werden.
@@ -8,7 +8,7 @@
 
    {
      name: "Vorname Nachname",
-     ort: "Palma",                        // ein Ort aus der Liste ORTE unten – Land wird dann automatisch gesetzt
+     ort: "Palma",                        // ein Ort aus der Liste ORTE unten, das Land wird dann automatisch gesetzt
      // lat: 39.57, lon: 2.65, land: "Spanien",   // nur nötig, wenn der Ort nicht in ORTE steht
      qualifikation: "Öffentlich bestellt und vereidigt",   // oder "Zertifiziert nach DIN EN ISO/IEC 17024"
      fachgebiete: ["Segelyachten", "GFK", "Holz"],         // z. B. Motoryachten, Stahl, Aluminium, Motor und Antrieb, Rigg

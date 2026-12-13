@@ -1,5 +1,5 @@
 /* =====================================================================
-   Partner und Boote mit Siegel – hier tragen Sie sie ein
+   Partner und Boote mit Siegel: Hier tragen Sie sie ein
    ---------------------------------------------------------------------
    Nur Partner und Boote eintragen, die Ihre Qualitätsstandards erfüllen
    und der Veröffentlichung zugestimmt haben. Zeichen // am Zeilenanfang
@@ -9,7 +9,7 @@
 const PARTNER = {
 
   // Felder: name, ort, text, web (Website), rechner (Link zum Angebotsrechner), rechnerText (Beschriftung des Knopfs),
-  //         offenlegung (Hinweis auf eine eigene Verbindung zum Partner – wird klein unter dem Text gezeigt)
+  //         offenlegung (Hinweis auf eine eigene Verbindung zum Partner, wird klein unter dem Text gezeigt)
   versicherung: [
     // { name: "Name des Versicherers oder Maklers", ort: "Hamburg", text: "Kurze Beschreibung", web: "https://www.beispiel.de", rechner: "https://www.beispiel.de/rechner" },
   ],
