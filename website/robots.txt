@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haacker-bootsvermittlung.de/sitemap.xml
+Sitemap: https://meineersteyacht.de/sitemap.xml

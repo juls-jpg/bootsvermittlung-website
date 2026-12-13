@@ -19,27 +19,27 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Zweite Domain: meineersteyacht.de leitet dauerhaft auf die Hauptadresse weiter
+# Zweite Domain: haacker-bootsvermittlung.de leitet dauerhaft auf die Hauptadresse meineersteyacht.de weiter
 [[redirects]]
-  from = "https://meineersteyacht.de/*"
-  to = "https://haacker-bootsvermittlung.de/:splat"
+  from = "https://haacker-bootsvermittlung.de/*"
+  to = "https://meineersteyacht.de/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://www.meineersteyacht.de/*"
-  to = "https://haacker-bootsvermittlung.de/:splat"
+  from = "https://www.haacker-bootsvermittlung.de/*"
+  to = "https://meineersteyacht.de/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "http://meineersteyacht.de/*"
-  to = "https://haacker-bootsvermittlung.de/:splat"
+  from = "http://haacker-bootsvermittlung.de/*"
+  to = "https://meineersteyacht.de/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "http://www.meineersteyacht.de/*"
-  to = "https://haacker-bootsvermittlung.de/:splat"
+  from = "http://www.haacker-bootsvermittlung.de/*"
+  to = "https://meineersteyacht.de/:splat"
   status = 301
   force = true

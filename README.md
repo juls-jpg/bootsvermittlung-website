@@ -22,10 +22,10 @@ Bearbeitete Anfragen bitte in Netlify löschen – so steht es auch in der Daten
 
 ## Domain
 
-Hauptadresse ist **haacker-bootsvermittlung.de**; **meineersteyacht.de** leitet als zweite Domain dorthin weiter. Beide Domains liegen bei IONOS, die Website bei Netlify. Kontaktadresse: kontakt@haacker-bootsvermittlung.de.
+Hauptadresse ist **meineersteyacht.de**; **haacker-bootsvermittlung.de** leitet als zweite Domain dorthin weiter. Beide Domains liegen bei IONOS, die Website bei Netlify (Projekt „haacker-bootsvermittlung“). Kontaktadresse: kontakt@haacker-bootsvermittlung.de.
 
 ## Vor dem Start noch offen
 
 - Telefonnummer in `website/assets/site.js` eintragen
 - Impressum und Datenschutz vervollständigen (gelb markierte Platzhalter) und rechtlich prüfen lassen
-- Beide Domains bei Netlify eintragen (haacker-bootsvermittlung.de als Hauptdomain, meineersteyacht.de als Alias) und die DNS-Einträge bei IONOS setzen
+- Beide Domains bei Netlify eintragen (meineersteyacht.de als Hauptdomain, haacker-bootsvermittlung.de als Alias) und die DNS-Einträge bei IONOS setzen
