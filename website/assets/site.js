@@ -327,7 +327,7 @@ const SEITE = {
   // Leitsätze auf der Startseite
   const ls=document.querySelector('.leitsaetze');
   if(ls){
-    const saetze=[...ls.querySelectorAll('.leitsatz')];
+    const saetze=[...ls.querySelectorAll('.leitsatz')], marken=[...ls.querySelectorAll('.ls-marke')];
     const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches, DAUER=6000;
     ls.style.setProperty('--ls-dauer',DAUER+'ms');
     let i=0, uhr=null, schwebt=false; const gestoppt=ruhig; // läuft von selbst, hält an, solange Maus oder Tastatur darauf ist
@@ -342,8 +342,10 @@ const SEITE = {
         s.classList.toggle('ist-aktiv',k===i); s.classList.toggle('ist-weg',k===alt&&k!==i);
         if(k===i){s.removeAttribute('aria-hidden');s.removeAttribute('tabindex');}else{s.setAttribute('aria-hidden','true');s.tabIndex=-1;}
       });
+      marken.forEach((m,k)=>{if(k===i)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current');m.classList.toggle('ist-fertig',k<i);});
       laufen();
     };
+    marken.forEach((m,k)=>m.addEventListener('click',()=>zeige(k)));
     ls.addEventListener('mouseenter',()=>{schwebt=true;laufen();});
     ls.addEventListener('mouseleave',()=>{schwebt=false;laufen();});
     ls.addEventListener('focusin',()=>{schwebt=true;laufen();});
