@@ -278,6 +278,9 @@ const SEITE = {
   // Partner und Boote mit Siegel
   if(typeof PARTNER!=='undefined'){
     const neu=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+    const sicher=u=>typeof u==='string'&&/^https:\/\//.test(u);
+    const aussen=(cls,text,url,name)=>{const a=neu('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',text+(name?' – '+name:'')+' (öffnet eine neue Seite)');return a;};
+    const SIEGEL_MINI='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#0B1F3A" stroke="#C9A24A" stroke-width="1.5"/><circle cx="12" cy="12" r="8" fill="none" stroke="#C9A24A" stroke-width=".6"/><path d="M8 12.3l2.6 2.6L16.2 9.3" fill="none" stroke="#E6CB85" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.querySelectorAll('.partnerliste').forEach(box=>{
       const art=box.dataset.art, eintraege=PARTNER[art]||[], leer=box.parentElement.querySelector('.partner-leer');
       if(!eintraege.length){box.hidden=true;if(leer)leer.hidden=false;return;}
@@ -292,14 +295,34 @@ const SEITE = {
           if(p.preis)k.appendChild(neu('p','boot-preis',p.preis));
           const a=neu('a','btn btn-dark','Boot anfragen');a.href='mailto:'+SEITE.email+'?subject='+encodeURIComponent('Anfrage: '+(p.titel||'Boot mit Siegel'));k.appendChild(a);
         }else{
+          k.classList.add('ist-siegelpartner');
+          const marke=neu('p','siegel-marke'); marke.innerHTML=SIEGEL_MINI; marke.appendChild(neu('span',null,'Siegelpartner')); k.appendChild(marke);
           k.appendChild(neu('h3',null,p.name||''));
           if(p.ort)k.appendChild(neu('p','partner-ort',p.ort));
           if(p.text)k.appendChild(neu('p','partner-text',p.text));
-          if(p.web&&/^https?:\/\//.test(p.web)){const a=neu('a','mehr','Website');a.href=p.web;a.target='_blank';a.rel='noopener';k.appendChild(a);}
+          if(p.offenlegung)k.appendChild(neu('p','partner-offenlegung',p.offenlegung));
+          const akt=neu('div','partner-aktionen');
+          if(sicher(p.rechner))akt.appendChild(aussen('btn btn-dark',p.rechnerText||'Zum Angebotsrechner',p.rechner,p.name));
+          if(sicher(p.web))akt.appendChild(aussen('mehr','Website',p.web,p.name));
+          if(akt.children.length)k.appendChild(akt);
         }
         box.appendChild(k);
       });
     });
+    // Übersicht aller Siegelpartner (Siegel-Charta)
+    const sp=document.querySelector('.sp-liste');
+    if(sp){
+      const arten=[['versicherung','Versicherung','versicherung.html'],['hersteller','Hersteller','hersteller.html']];
+      arten.forEach(([art,titel,seite])=>(PARTNER[art]||[]).forEach(p=>{
+        const li=neu('li','sp-eintrag');
+        li.appendChild(neu('span','sp-art',titel));
+        const n=neu('a','sp-name',p.name||''); n.href=seite; li.appendChild(n);
+        if(p.ort)li.appendChild(neu('span','sp-ort',p.ort));
+        if(sicher(p.rechner))li.appendChild(aussen('sp-rechner',p.rechnerText||'Zum Angebotsrechner',p.rechner,p.name));
+        sp.appendChild(li);
+      }));
+      const bereich=sp.closest('.siegelpartner'); if(bereich)bereich.hidden=!sp.children.length;
+    }
   }
   // Leitsätze auf der Startseite
   const ls=document.querySelector('.leitsaetze');

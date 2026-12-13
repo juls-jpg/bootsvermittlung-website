@@ -8,8 +8,10 @@
 
 const PARTNER = {
 
+  // Felder: name, ort, text, web (Website), rechner (Link zum Angebotsrechner), rechnerText (Beschriftung des Knopfs),
+  //         offenlegung (Hinweis auf eine eigene Verbindung zum Partner – wird klein unter dem Text gezeigt)
   versicherung: [
-    // { name: "Name des Versicherers oder Maklers", ort: "Hamburg", text: "Kurze Beschreibung", web: "https://www.beispiel.de" },
+    // { name: "Name des Versicherers oder Maklers", ort: "Hamburg", text: "Kurze Beschreibung", web: "https://www.beispiel.de", rechner: "https://www.beispiel.de/rechner" },
   ],
 
   hersteller: [

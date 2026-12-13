@@ -667,3 +667,21 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .siegel-zwei .charta p{margin-top:.45rem;font-size:.97rem}
 @media (max-width:600px){.charta{grid-template-columns:1fr}}
 @media (max-width:960px){.ls-text{max-width:16ch}}
+
+/* Siegelpartner */
+.siegel-marke{display:inline-flex;align-items:center;gap:.45rem;margin-bottom:.9rem;font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--messing)}
+.siegel-marke svg{width:24px;height:24px;flex:none}
+.partner-karte p.partner-offenlegung{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--linie);font-size:.82rem;line-height:1.45;color:var(--text-2)}
+.partner-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin-top:1.2rem}
+.partner-aktionen .btn,.partner-aktionen .mehr{margin-top:0}
+.siegelpartner{padding:5rem 0 5.5rem;background:var(--weiss)}
+.sp-intro{margin-top:.6rem;color:var(--text-2);max-width:60ch}
+.sp-liste{list-style:none;margin:1.8rem 0 0;padding:0;border-top:1px solid var(--linie)}
+.sp-eintrag{display:grid;grid-template-columns:9rem minmax(0,1fr) auto auto;align-items:baseline;gap:.4rem 1.4rem;padding:1.1rem 0;border-bottom:1px solid var(--linie)}
+.sp-art{font-size:.82rem;font-weight:600;color:var(--messing)}
+.sp-name{font:600 1.35rem/1.25 var(--serif);color:var(--marine);text-decoration:none}
+.sp-name:hover{text-decoration:underline;text-underline-offset:3px}
+.sp-ort{font-size:.9rem;color:var(--text-2)}
+.sp-rechner{font-size:.92rem;font-weight:600;color:var(--marine)}
+.sp-rechner:hover{color:var(--messing)}
+@media (max-width:720px){.sp-eintrag{grid-template-columns:1fr;gap:.25rem}}
