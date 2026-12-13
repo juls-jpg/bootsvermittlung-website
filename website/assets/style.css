@@ -643,6 +643,7 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .ls-marke::after{background:var(--gold);transform:scaleX(0);transform-origin:left}
 .ls-marke.ist-fertig::after,.ls-marke[aria-current="true"]::after{transform:scaleX(1)}
 .leitsaetze.laeuft .ls-marke[aria-current="true"]::after{animation:ls-fuellen var(--ls-dauer,6s) linear forwards}
+.leitsaetze.pausiert .ls-marke[aria-current="true"]::after{animation-play-state:paused}
 @keyframes ls-fuellen{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .ls-marke:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.leitsatz{transition:opacity .2s;transform:none!important}}

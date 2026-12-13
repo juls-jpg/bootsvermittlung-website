@@ -330,11 +330,22 @@ const SEITE = {
     const saetze=[...ls.querySelectorAll('.leitsatz')], marken=[...ls.querySelectorAll('.ls-marke')];
     const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches, DAUER=6000;
     ls.style.setProperty('--ls-dauer',DAUER+'ms');
-    let i=0, uhr=null, schwebt=false; const gestoppt=ruhig; // läuft von selbst, hält an, solange Maus oder Tastatur darauf ist
-    const laufen=()=>{
-      clearTimeout(uhr); ls.classList.remove('laeuft');
-      if(gestoppt||schwebt)return;
-      void ls.offsetWidth; ls.classList.add('laeuft'); uhr=setTimeout(()=>zeige(i+1),DAUER);
+    // läuft von selbst; solange Maus oder Tastatur darauf ist, pausiert er und läuft danach an derselben Stelle weiter
+    let i=0, uhr=null, schwebt=false, rest=DAUER, start=0; const gestoppt=ruhig;
+    const anhalten=()=>{
+      if(uhr){clearTimeout(uhr);uhr=null;rest=Math.max(0,rest-(performance.now()-start));}
+      ls.classList.add('pausiert');
+    };
+    const weiter=()=>{
+      if(gestoppt||schwebt||uhr)return;
+      ls.classList.remove('pausiert'); start=performance.now(); uhr=setTimeout(()=>zeige(i+1),rest);
+    };
+    const neuStarten=()=>{
+      clearTimeout(uhr); uhr=null; rest=DAUER; ls.classList.remove('laeuft');
+      if(gestoppt)return;
+      void ls.offsetWidth; ls.classList.add('laeuft');
+      if(schwebt){ls.classList.add('pausiert');return;}
+      weiter();
     };
     const zeige=n=>{
       const alt=i; i=(n+saetze.length)%saetze.length;
@@ -343,13 +354,13 @@ const SEITE = {
         if(k===i){s.removeAttribute('aria-hidden');s.removeAttribute('tabindex');}else{s.setAttribute('aria-hidden','true');s.tabIndex=-1;}
       });
       marken.forEach((m,k)=>{if(k===i)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current');m.classList.toggle('ist-fertig',k<i);});
-      laufen();
+      neuStarten();
     };
     marken.forEach((m,k)=>m.addEventListener('click',()=>zeige(k)));
-    ls.addEventListener('mouseenter',()=>{schwebt=true;laufen();});
-    ls.addEventListener('mouseleave',()=>{schwebt=false;laufen();});
-    ls.addEventListener('focusin',()=>{schwebt=true;laufen();});
-    ls.addEventListener('focusout',e=>{if(!ls.contains(e.relatedTarget)){schwebt=false;laufen();}});
+    ls.addEventListener('mouseenter',()=>{schwebt=true;anhalten();});
+    ls.addEventListener('mouseleave',()=>{schwebt=false;weiter();});
+    ls.addEventListener('focusin',()=>{schwebt=true;anhalten();});
+    ls.addEventListener('focusout',e=>{if(!ls.contains(e.relatedTarget)){schwebt=false;weiter();}});
     let wisch=null;
     const buehne=ls.querySelector('.ls-buehne');
     buehne.addEventListener('pointerdown',e=>{wisch={x:e.clientX,y:e.clientY};});
