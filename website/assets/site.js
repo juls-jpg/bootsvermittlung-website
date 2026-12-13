@@ -1,6 +1,6 @@
 /* ===== Hier anpassen ===== */
 const SEITE = {
-  email: "kontakt@meineersteyacht.de",      // Ihre E-Mail-Adresse
+  email: "kontakt@haacker-bootsvermittlung.de",      // Ihre E-Mail-Adresse
   telefon: "+49 000 0000000",            // so wird die Nummer angezeigt
   telefonLink: "+490000000000",          // ohne Leerzeichen, für den Anruf-Link
   formularZiel: "/",                     // "/" = Versand über Netlify Forms – leer = Versand über das E-Mail-Programm
