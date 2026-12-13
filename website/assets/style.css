@@ -635,22 +635,6 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .ls-ziel{align-self:flex-start;font:600 .9rem/1.2 var(--sans);color:var(--gold);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .leitsatz:hover .ls-text{color:var(--gold-hell)}
 .leitsatz:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
-.ls-steuerung{display:flex;align-items:center;gap:1rem;margin-top:1.8rem}
-.ls-marken{display:flex;gap:.4rem;flex:1;max-width:340px}
-.ls-marke{position:relative;flex:1;height:14px;padding:0;border:0;background:none;cursor:pointer}
-.ls-marke::before,.ls-marke::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px}
-.ls-marke::before{background:rgba(255,255,255,.22)}
-.ls-marke::after{background:var(--gold);transform:scaleX(0);transform-origin:left}
-.ls-marke.ist-fertig::after,.ls-marke[aria-current="true"]::after{transform:scaleX(1)}
-.leitsaetze.laeuft .ls-marke[aria-current="true"]::after{animation:ls-fuellen var(--ls-dauer,6s) linear forwards}
-@keyframes ls-fuellen{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ls-marke:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.ls-pause{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(201,162,74,.6);border-radius:50%;background:none;color:var(--gold);cursor:pointer}
-.ls-pause:hover{background:rgba(201,162,74,.12)}
-.ls-pause svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ls-pause .ls-ikon-play{fill:currentColor;stroke:none}
-.ls-pause .ls-ikon-play,.ls-pause[aria-pressed="true"] .ls-ikon-pause{display:none}
-.ls-pause[aria-pressed="true"] .ls-ikon-play{display:block}
 @media (prefers-reduced-motion:reduce){.leitsatz{transition:opacity .2s;transform:none!important}}
 
 /* Kompetenzen auf der Startseite als Links */
