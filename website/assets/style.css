@@ -682,3 +682,10 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 @media (max-width:720px){.sp-eintrag{grid-template-columns:1fr;gap:.25rem}}
 .gutachter-bewerbung{background:var(--weiss);border-top:1px solid var(--linie)}
 .gutachter-bewerbung h3{font:600 1.45rem/1.25 var(--serif);color:var(--marine);margin-bottom:1rem}
+
+/* Über mich: Boote */
+.bootsliste{list-style:none;margin:1.4rem 0 1.6rem;padding:0;border-top:1px solid var(--linie);max-width:34rem}
+.bootsliste li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--linie)}
+.bl-boot{font:600 1.25rem/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--marine)}
+.bl-info{font-size:.88rem;color:var(--text-2);text-align:right}
+.bootsliste li:last-child .bl-boot{color:var(--messing)}
