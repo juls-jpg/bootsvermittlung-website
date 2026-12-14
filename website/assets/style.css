@@ -689,3 +689,29 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .bl-boot{font:600 1.25rem/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--marine)}
 .bl-info{font-size:.88rem;color:var(--text-2);text-align:right}
 .bootsliste li:last-child .bl-boot{color:var(--messing)}
+
+/* Leitfaden und Siegelstandards */
+.leitfaden{padding:6rem 0}
+.standard-seite{padding:6rem 0}
+.grundsaetze{list-style:none;counter-reset:gs;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4rem}
+.grundsaetze>li{counter-increment:gs;position:relative;padding:1.6rem 0 1.8rem 3.6rem;border-top:1px solid var(--linie)}
+.grundsaetze>li::before{content:counter(gs);position:absolute;left:0;top:1.35rem;font:600 2.3rem/1 var(--serif);font-variant-numeric:lining-nums;color:var(--gold)}
+.grundsaetze h3{font:600 1.5rem/1.2 var(--serif);color:var(--marine)}
+.grundsaetze p{margin-top:.6rem;color:var(--text-2);line-height:1.7;max-width:36rem}
+.einordnung{padding:6rem 0;background:var(--segeltuch)}
+.stufen-liste{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.stufen-liste li{background:var(--weiss);padding:1.8rem 1.6rem 2rem;border-top:3px solid var(--st);border-radius:0 0 6px 6px}
+.stufen-liste .st-name{font:600 1.5rem/1.2 var(--serif);color:var(--marine)}
+.stufen-liste .st-folge{margin-top:.35rem;font-size:.88rem;font-weight:600;color:var(--st)}
+.stufen-liste p+p+p{margin-top:.9rem;color:var(--text-2);line-height:1.65}
+.st-sicherheit{--st:#A3261B}
+.st-wert{--st:#8A6A22}
+.st-pflege{--st:#5E6E85}
+.standard-links a{color:var(--marine);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.standard-links a:hover{color:var(--messing)}
+.gk-standards .mehr{display:inline-block;margin-top:.8rem}
+.boot-geprueft{margin-top:.4rem;font-size:.82rem;color:var(--text-2)}
+@media (max-width:860px){
+  .grundsaetze,.stufen-liste{grid-template-columns:1fr}
+  .leitfaden,.standard-seite,.einordnung{padding:4.5rem 0}
+}

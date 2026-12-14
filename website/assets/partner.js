@@ -20,7 +20,7 @@ const PARTNER = {
 
   gebrauchtmarkt: [
     // { titel: "Werft und Modell", baujahr: 2004, laenge: "10,4 m", liegeort: "Kiel", preis: "89.000 €",
-    //   bild: "assets/boote/foto.jpg", text: "Kurze Beschreibung des Bootes" },
+    //   bild: "assets/boote/foto.jpg", text: "Kurze Beschreibung des Bootes", geprueft: "12.03.2027" },
   ]
 
 };
