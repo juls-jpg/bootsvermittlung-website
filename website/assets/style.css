@@ -134,7 +134,7 @@ p{margin:0}
 .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .antwort{padding:0 3.2rem 1.6rem 0;color:var(--text-2);max-width:62ch}
-.antwort p+p,.antwort p+ul{margin-top:.8rem}
+.antwort p+p,.antwort p+ul,.antwort ul+p{margin-top:.8rem}
 .antwort ul{margin:.8rem 0 0;padding:0;list-style:none}
 .antwort li{position:relative;padding-left:1.4rem;margin:.35rem 0}
 .antwort li::before{content:"";position:absolute;left:.15rem;top:.62em;width:7px;height:7px;border:1.5px solid var(--gold);border-radius:50%}
