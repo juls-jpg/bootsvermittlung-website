@@ -266,7 +266,13 @@
           <h3 tabindex="-1">Was für ein Boot suchen Sie?</h3>
           <fieldset data-label="Bootstyp"><legend>Bootstyp</legend><div class="optionen"><label class="opt"><input type="radio" name="bootstyp" value="Segelboot"><span>Segelboot</span></label><label class="opt"><input type="radio" name="bootstyp" value="Motorboot"><span>Motorboot</span></label><label class="opt"><input type="radio" name="bootstyp" value="Katamaran"><span>Katamaran</span></label><label class="opt"><input type="radio" name="bootstyp" value="Noch offen"><span>Noch offen</span></label></div></fieldset>
           <fieldset data-label="Neu oder gebraucht"><legend>Neu oder gebraucht?</legend><div class="optionen"><label class="opt"><input type="radio" name="zustand" value="Gebraucht"><span>Gebraucht</span></label><label class="opt"><input type="radio" name="zustand" value="Neu"><span>Neu</span></label><label class="opt"><input type="radio" name="zustand" value="Beides möglich"><span>Beides möglich</span></label></div></fieldset>
-          <fieldset data-label="Länge"><legend>Ungefähre Länge</legend><div class="optionen"><label class="opt"><input type="radio" name="laenge" value="Bis 8 m"><span>Bis 8 m</span></label><label class="opt"><input type="radio" name="laenge" value="8 bis 10 m"><span>8 bis 10 m</span></label><label class="opt"><input type="radio" name="laenge" value="10 bis 12 m"><span>10 bis 12 m</span></label><label class="opt"><input type="radio" name="laenge" value="Über 12 m"><span>Über 12 m</span></label><label class="opt"><input type="radio" name="laenge" value="Weiß ich noch nicht"><span>Weiß ich noch nicht</span></label></div></fieldset>
+          <div class="regler" data-einheit="m" data-werte="3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20" data-plus="1" data-marken="0,9,17">
+            <div class="regler-kopf"><label for="laenge-regler">Ungefähre Länge</label><output class="regler-wert" for="laenge-regler">Noch nicht gewählt</output></div>
+            <input type="range" id="laenge-regler" min="0" max="17" step="1" value="6">
+            <div class="regler-skala" aria-hidden="true"></div>
+            <label class="regler-offen"><input type="checkbox" data-offen>Weiß ich noch nicht</label>
+            <input type="hidden" name="laenge" data-label="Länge">
+          </div>
         </div>
 
         <div class="fb-schritt" data-schritt="2" hidden>

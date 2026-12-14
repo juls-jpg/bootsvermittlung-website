@@ -39,9 +39,11 @@ const SEITE = {
     const regler=r.querySelector('input[type="range"]'), wert=r.querySelector('output'), feld=r.querySelector('input[type="hidden"]');
     const offen=r.querySelector('[data-offen]'), skala=r.querySelector('.regler-skala'), leer='Noch nicht gewählt';
     regler.min=0; regler.max=letzt;
-    const text=i=>werte[i]===0?(r.dataset.null||'0 €'):(plus&&i===letzt?euro(werte[i])+' und mehr':'bis '+euro(werte[i]));
+    const meter=r.dataset.einheit==='m', fuss=n=>' ('+Math.round(n*3.28084)+' ft)';
+    const text=i=>meter?(plus&&i===letzt?werte[i]+' m und mehr'+fuss(werte[i]):'etwa '+werte[i]+' m'+fuss(werte[i]))
+      :werte[i]===0?(r.dataset.null||'0 €'):(plus&&i===letzt?euro(werte[i])+' und mehr':'bis '+euro(werte[i]));
     (r.dataset.marken||'').split(',').filter(Boolean).map(Number).forEach(i=>{
-      const s=document.createElement('span'); s.textContent=(werte[i]===0?'0 €':euro(werte[i]))+(plus&&i===letzt?'+':'');
+      const s=document.createElement('span'); s.textContent=(meter?werte[i]+' m':werte[i]===0?'0 €':euro(werte[i]))+(plus&&i===letzt?'+':'');
       s.style.left=(i/letzt*100)+'%'; skala.appendChild(s);
     });
     regler.setAttribute('aria-valuetext',leer);
