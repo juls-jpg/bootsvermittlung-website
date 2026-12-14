@@ -1,0 +1,50 @@
+# Veröffentlichen bei Hetzner
+# Bei jeder Änderung auf dem Zweig main lädt GitHub den Ordner website/ per
+# verschlüsseltem FTP (FTPS) in public_html/ bei Hetzner hoch.
+# Hochgeladen werden nur geänderte Dateien.
+#
+# Die Zugangsdaten liegen als Geheimnisse im Repository:
+# Settings → Secrets and variables → Actions
+#   FTP_SERVER    z. B. wwwXXX.your-server.de
+#   FTP_BENUTZER  FTP-Benutzername aus der Hetzner-Verwaltung
+#   FTP_PASSWORT  FTP-Passwort aus der Hetzner-Verwaltung
+
+name: Veröffentlichen bei Hetzner
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Zugangsdaten vorhanden?
+        if: env.FTP_SERVER == ''
+        run: echo "::notice::Noch keine Hetzner-Zugangsdaten hinterlegt, deshalb wird nichts hochgeladen."
+
+      - name: Dateien holen
+        if: env.FTP_SERVER != ''
+        uses: actions/checkout@v4
+
+      - name: Website zu Hetzner hochladen
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_BENUTZER }}
+          password: ${{ secrets.FTP_PASSWORT }}
+          protocol: ftps
+          security: strict
+          local-dir: ./website/
+          server-dir: ./public_html/

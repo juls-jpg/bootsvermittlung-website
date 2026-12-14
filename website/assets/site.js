@@ -3,10 +3,10 @@ const SEITE = {
   email: "kontakt@haacker-bootsvermittlung.de",      // Ihre E-Mail-Adresse
   telefon: "+49 1520 4629771",            // so wird die Nummer angezeigt
   telefonLink: "+4915204629771",          // ohne Leerzeichen, für den Anruf-Link
-  formularZiel: "/",                     // "/" = Versand über Netlify Forms, leer = Versand über das E-Mail-Programm
+  formularZiel: "/senden.php",           // Versandskript auf dem Server, leer = Versand über das E-Mail-Programm
   maxFotoMB: 25,                         // größtes erlaubtes Foto (wird vor dem Senden verkleinert)
   maxDokumentMB: 5,                      // größte erlaubte Datei bei Unterlagen (PDF, Word, Excel)
-  maxGesamtMB: 7.5                       // alle Dateien einer Anfrage zusammen (Netlify erlaubt 8 MB pro Anfrage)
+  maxGesamtMB: 7.5                       // alle Dateien einer Anfrage zusammen (gehen als E-Mail-Anhang raus)
 };
 /* ========================= */
 
@@ -61,7 +61,7 @@ const SEITE = {
     return accept.split(',').map(a=>a.trim().toLowerCase()).some(a=>a.endsWith('/*')?datei.type.startsWith(a.slice(0,-1)):a.startsWith('.')?name.endsWith(a):datei.type===a);
   };
   const istBild=f=>/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type);
-  // Fotos im Browser verkleinern, damit eine Anfrage unter der Grenze des Formulardienstes bleibt
+  // Fotos im Browser verkleinern, damit die E-Mail mit allen Anhängen klein bleibt
   async function verkleinere(datei,kante,qualitaet){
     if(!istBild(datei)||typeof createImageBitmap!=='function')return datei;
     try{
@@ -181,7 +181,7 @@ const SEITE = {
     }
     h.focus(); panel.scrollIntoView({block:'start'});
   }
-  // Alle Angaben für Netlify Forms: Mehrfachauswahl als ein Wert, Dateien einzeln als foto-1, foto-2 …
+  // Alle Angaben für den Versand: Mehrfachauswahl als ein Wert, Dateien einzeln als foto-1, foto-2 …
   function formularDaten(form,text,betreff){
     const daten=new FormData(), werte=new Map(), extra=['form-name','subject','zusammenfassung'];
     daten.append('form-name',form.getAttribute('name')); daten.append('subject',betreff); daten.append('zusammenfassung',text);
@@ -197,7 +197,7 @@ const SEITE = {
   }
   function schicke(ziel,daten,fortschritt){
     return new Promise((ok,nein)=>{
-      const x=new XMLHttpRequest(); x.open('POST',ziel); x.timeout=90000;
+      const x=new XMLHttpRequest(); x.open('POST',ziel); x.timeout=90000; x.setRequestHeader('X-Requested-With','XMLHttpRequest');
       if(fortschritt)x.upload.onprogress=e=>{if(e.lengthComputable)fortschritt(e.loaded/e.total);};
       x.onload=()=>x.status>=200&&x.status<300?ok():nein(new Error('Status '+x.status));
       x.onerror=()=>nein(new Error('Netzwerk')); x.ontimeout=()=>nein(new Error('Zeitüberschreitung'));

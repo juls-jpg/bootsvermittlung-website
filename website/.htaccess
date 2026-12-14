@@ -1,0 +1,49 @@
+# Einstellungen für den Webserver bei Hetzner
+
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Zweite Domain und www leiten dauerhaft auf die Hauptadresse meineersteyacht.de
+  RewriteCond %{HTTP_HOST} ^(www\.)?haacker-bootsvermittlung\.de$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.meineersteyacht\.de$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://meineersteyacht.de%{REQUEST_URI} [L,R=301]
+
+  # Hauptadresse immer verschlüsselt (https)
+  RewriteCond %{HTTP_HOST} ^meineersteyacht\.de$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://meineersteyacht.de%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Sicherheits-Einstellungen für alle Seiten
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Schriften ändern sich nie, Browser dürfen sie lange zwischenspeichern
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Interne Dateien nicht ausliefern
+<FilesMatch "^(\.ht.*|\.ftp-deploy-sync-state\.json|\.user\.ini)$">
+  Require all denied
+</FilesMatch>
+
+# Größere Uploads für die Verkaufsanfrage (Fotos und Unterlagen)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 16M
+  php_value post_max_size 24M
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 16M
+  php_value post_max_size 24M
+</IfModule>
