@@ -576,7 +576,7 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .siegel-zwei p{margin-top:1rem;color:var(--text-2);font-size:1.08rem;max-width:36rem}
 .siegel-zwei a{color:var(--marine);font-weight:600;text-decoration-color:var(--gold);text-underline-offset:4px}
 .siegel-bereiche{padding:5.5rem 0 6rem;background:var(--segeltuch)}
-.sb-raster{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+.sb-raster{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
 .sb-karte{display:flex;flex-direction:column;height:100%;padding:1.8rem 1.6rem;border-top:3px solid var(--gold);background:var(--weiss);text-decoration:none;color:var(--text);transition:transform .2s}
 .sb-karte:hover{transform:translateY(-3px)}
 .sb-karte h3{font-size:1.65rem}
@@ -589,10 +589,6 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .partner-ort{margin-top:.2rem;font-size:.88rem;color:var(--text-2)}
 .partner-karte p.partner-text{margin-top:.8rem;flex:1;font-size:.95rem;color:var(--text-2)}
 .partner-karte .mehr{margin-top:1rem}
-.partner-karte img{width:calc(100% + 3.2rem);margin:-1.6rem -1.6rem 1.2rem;aspect-ratio:4/3;object-fit:cover}
-.boot-fakten{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
-.boot-fakten li{padding:.25rem .6rem;border-radius:2px;background:var(--segeltuch);font-size:.78rem;font-weight:600;color:var(--marine)}
-.boot-preis{margin-top:.9rem;font:600 1.5rem/1.1 var(--serif);color:var(--marine)}
 .partner-karte .btn{margin-top:1.1rem;align-self:flex-start}
 .partner-leer{margin-top:2rem;padding:2rem;border:1.5px dashed #9AA8BC;border-radius:6px;background:var(--weiss);max-width:640px}
 .partner-leer-titel{font:600 1.55rem/1.2 var(--serif);color:var(--marine)}
@@ -811,4 +807,55 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .info{position:static}
   .info-blase{left:0;right:0;width:auto;max-width:none}
   .info-blase::after{display:none}
+}
+
+/* Siegelkriterien: feste Eckdaten, Hinweis werbefrei, Punktesystem */
+.kriterien-fakten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:2px solid var(--gold);border-bottom:1px solid var(--linie)}
+.kriterien-fakten>div{padding:1.1rem 1.4rem 1.2rem 0}
+.kriterien-fakten>div+div{padding-left:1.4rem;border-left:1px solid var(--linie)}
+.kriterien-fakten dt{font-size:.8rem;color:var(--text-2)}
+.kriterien-fakten dd{margin:.35rem 0 0;font:600 1.35rem/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--marine)}
+.kriterien-unter{margin-top:3.6rem;font-size:1.95rem;color:var(--marine)}
+.kriterien-unter+.grundsaetze{margin-top:1.2rem}
+.grundsaetze+.punktekarte{margin-top:3.6rem}
+.werbefrei{display:flex;gap:1.1rem;align-items:flex-start;max-width:46rem;margin-top:3rem;padding:1.4rem 1.6rem;background:var(--segeltuch);border-left:3px solid var(--gold)}
+.werbefrei>svg{flex:0 0 2.6rem;width:2.6rem;height:2.6rem}
+.wf-titel{font:600 1.4rem/1.2 var(--serif);color:var(--marine)}
+.werbefrei .wf-titel+p{margin-top:.35rem;color:var(--text-2);line-height:1.65}
+.werbefrei-band{padding:4.5rem 0}
+.werbefrei-band h2{color:var(--weiss)}
+.wfb-liste{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem}
+.wfb-liste li{display:flex;gap:1rem;align-items:flex-start;padding-top:1.3rem;border-top:1px solid rgba(201,162,74,.35)}
+.wfb-liste svg{flex:0 0 2.4rem;width:2.4rem;height:2.4rem}
+.wfb-liste h3{font-size:1.5rem;color:var(--gold-hell)}
+.wfb-liste p{margin-top:.35rem;color:var(--nebel);line-height:1.6}
+.punktekarte{max-width:52rem;background:var(--weiss);border-radius:4px;box-shadow:0 1px 0 var(--linie),0 24px 50px -28px rgba(11,31,58,.35);overflow:hidden}
+.pkt-kopf{padding:1.6rem 2.2rem 1.4rem;background:var(--marine);color:var(--weiss);border-bottom:3px solid var(--gold)}
+.pkt-titel{font:600 2rem/1 var(--serif);color:var(--weiss)}
+.pkt-unter{margin-top:.5rem;font-size:.95rem;color:var(--nebel)}
+.pkt-liste{list-style:none;margin:0;padding:.4rem 2.2rem 0}
+.pkt-liste li{display:flex;align-items:baseline;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--linie)}
+.pkt-text{flex:1}
+.pkt-text h4{margin:0;font:600 1.3rem/1.2 var(--serif);color:var(--marine)}
+.pkt-text p{margin-top:.3rem;font-size:.9rem;line-height:1.55;color:var(--text-2)}
+.pkt-punkte{margin:0;white-space:nowrap;font-size:.82rem;color:var(--messing)}
+.pkt-punkte span{margin-right:.25rem;font:600 1.85rem/1 var(--serif);font-variant-numeric:lining-nums;color:var(--marine)}
+.pkt-skala{padding:1.7rem 2.2rem .3rem}
+.pkt-balken{height:.55rem;border-radius:99px;background:linear-gradient(90deg,var(--linie) var(--schwelle),var(--gold) var(--schwelle))}
+.pkt-zahlen{position:relative;display:flex;justify-content:space-between;margin:.55rem 0 0;font-size:.8rem;font-variant-numeric:lining-nums;color:var(--text-2)}
+.pkt-schwelle{position:absolute;left:var(--schwelle);transform:translateX(-50%);white-space:nowrap;font-weight:600;color:var(--messing)}
+.pkt-schwelle::before{content:"";position:absolute;left:50%;top:-1.1rem;width:2px;height:1rem;margin-left:-1px;background:var(--marine)}
+.pkt-fuss{margin:0;padding:1rem 2.2rem 1.5rem;font-size:.88rem;color:var(--text-2)}
+.partner-hinweis{margin-top:1.6rem;color:var(--text-2)}
+.partner-hinweis a{color:var(--marine);font-weight:600;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media (max-width:900px){
+  .wfb-liste{grid-template-columns:1fr;gap:1.2rem}
+}
+@media (max-width:760px){
+  .kriterien-fakten{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kriterien-fakten>div:nth-child(3){padding-left:0;border-left:0}
+  .kriterien-fakten>div:nth-child(n+3){border-top:1px solid var(--linie)}
+  .pkt-kopf,.pkt-skala,.pkt-fuss{padding-left:1.3rem;padding-right:1.3rem}
+  .pkt-liste{padding:.2rem 1.3rem 0}
+  .pkt-liste li{gap:1rem}
 }

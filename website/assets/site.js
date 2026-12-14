@@ -289,7 +289,7 @@ const SEITE = {
   });
   document.addEventListener('click',e=>{if(!e.target.closest('.hat-menue'))punkte.forEach(zu);});
 
-  // Partner und Boote mit Siegel
+  // Partner mit Siegel
   if(typeof PARTNER!=='undefined'){
     const neu=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
     const sicher=u=>typeof u==='string'&&/^https:\/\//.test(u);
@@ -300,33 +300,23 @@ const SEITE = {
       if(!eintraege.length){box.hidden=true;if(leer)leer.hidden=false;return;}
       eintraege.forEach(p=>{
         const k=neu('article','partner-karte');
-        if(art==='gebrauchtmarkt'){
-          if(p.bild){const img=neu('img');img.src=p.bild;img.alt=p.titel||'';img.loading='lazy';k.appendChild(img);}
-          k.appendChild(neu('h3',null,p.titel||''));
-          const f=neu('ul','boot-fakten');[p.baujahr&&('Baujahr '+p.baujahr),p.laenge,p.liegeort].filter(Boolean).forEach(x=>f.appendChild(neu('li',null,String(x))));
-          if(f.children.length)k.appendChild(f);
-          if(p.text)k.appendChild(neu('p','partner-text',p.text));
-          if(p.preis)k.appendChild(neu('p','boot-preis',p.preis));
-          const a=neu('a','btn btn-dark','Boot anfragen');a.href='mailto:'+SEITE.email+'?subject='+encodeURIComponent('Anfrage: '+(p.titel||'Boot mit Siegel'));k.appendChild(a);
-        }else{
-          k.classList.add('ist-siegelpartner');
-          const marke=neu('p','siegel-marke'); marke.innerHTML=SIEGEL_MINI; marke.appendChild(neu('span',null,'Siegelpartner')); k.appendChild(marke);
-          k.appendChild(neu('h3',null,p.name||''));
-          if(p.ort)k.appendChild(neu('p','partner-ort',p.ort));
-          if(p.text)k.appendChild(neu('p','partner-text',p.text));
-          if(p.offenlegung)k.appendChild(neu('p','partner-offenlegung',p.offenlegung));
-          const akt=neu('div','partner-aktionen');
-          if(sicher(p.rechner))akt.appendChild(aussen('btn btn-dark',p.rechnerText||'Zum Angebotsrechner',p.rechner,p.name));
-          if(sicher(p.web))akt.appendChild(aussen('mehr','Website',p.web,p.name));
-          if(akt.children.length)k.appendChild(akt);
-        }
+        k.classList.add('ist-siegelpartner');
+        const marke=neu('p','siegel-marke'); marke.innerHTML=SIEGEL_MINI; marke.appendChild(neu('span',null,'Siegelpartner')); k.appendChild(marke);
+        k.appendChild(neu('h3',null,p.name||''));
+        if(p.ort)k.appendChild(neu('p','partner-ort',p.ort));
+        if(p.text)k.appendChild(neu('p','partner-text',p.text));
+        if(p.offenlegung)k.appendChild(neu('p','partner-offenlegung',p.offenlegung));
+        const akt=neu('div','partner-aktionen');
+        if(sicher(p.rechner))akt.appendChild(aussen('btn btn-dark',p.rechnerText||'Zum Angebotsrechner',p.rechner,p.name));
+        if(sicher(p.web))akt.appendChild(aussen('mehr',p.webText||'Website',p.web,p.name));
+        if(akt.children.length)k.appendChild(akt);
         box.appendChild(k);
       });
     });
     // Übersicht aller Siegelpartner (Siegel-Charta)
     const sp=document.querySelector('.sp-liste');
     if(sp){
-      const arten=[['versicherung','Versicherung','versicherung.html'],['hersteller','Hersteller','hersteller.html']];
+      const arten=[['verbaende','Gutachterverband','gutachterverbaende.html'],['versicherung','Versicherung','versicherung.html'],['hersteller','Hersteller','hersteller.html'],['yachthaefen','Yachthafen','yachthaefen.html']];
       arten.forEach(([art,titel,seite])=>(PARTNER[art]||[]).forEach(p=>{
         const li=neu('li','sp-eintrag');
         li.appendChild(neu('span','sp-art',titel));
