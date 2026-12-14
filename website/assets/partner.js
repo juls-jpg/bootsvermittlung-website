@@ -11,8 +11,9 @@ const PARTNER = {
   // Felder: name, ort, text, web (Website), webText (Beschriftung des Website-Links, sonst „Website“),
   //         rechner (Link zum Angebotsrechner), rechnerText (Beschriftung des Knopfs),
   //         offenlegung (Hinweis auf eine eigene Verbindung zum Partner, wird klein unter dem Text gezeigt)
-  verbaende: [
-    // { name: "Name des Verbands", ort: "Deutschland", text: "Kurze Beschreibung", web: "https://www.beispiel.de", webText: "Zum Verband" },
+  gutachter: [
+    // Sachverständige oder Verbände, deren Sachverständige alle die Siegelkriterien für Gutachter erfüllen
+    // { name: "Name des Verbands oder Büros", ort: "Deutschland", text: "Kurze Beschreibung", web: "https://www.beispiel.de", webText: "Zum Verband" },
   ],
 
   versicherung: [

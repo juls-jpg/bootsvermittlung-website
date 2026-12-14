@@ -316,7 +316,7 @@ const SEITE = {
     // Übersicht aller Siegelpartner (Siegel-Charta)
     const sp=document.querySelector('.sp-liste');
     if(sp){
-      const arten=[['verbaende','Gutachterverband','gutachterverbaende.html'],['versicherung','Versicherung','versicherung.html'],['hersteller','Hersteller','hersteller.html'],['yachthaefen','Yachthafen','yachthaefen.html']];
+      const arten=[['gutachter','Gutachter','gutachter.html#siegelpartner'],['versicherung','Versicherung','versicherung.html'],['hersteller','Hersteller','hersteller.html'],['yachthaefen','Yachthafen','yachthaefen.html']];
       arten.forEach(([art,titel,seite])=>(PARTNER[art]||[]).forEach(p=>{
         const li=neu('li','sp-eintrag');
         li.appendChild(neu('span','sp-art',titel));
