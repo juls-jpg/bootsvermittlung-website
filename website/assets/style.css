@@ -710,7 +710,6 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .standard-links a{color:var(--marine);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .standard-links a:hover{color:var(--messing)}
 .gk-standards .mehr{display:inline-block;margin-top:.8rem}
-.boot-geprueft{margin-top:.4rem;font-size:.82rem;color:var(--text-2)}
 @media (max-width:860px){
   .grundsaetze,.stufen-liste{grid-template-columns:1fr}
   .leitfaden,.standard-seite,.einordnung{padding:4.5rem 0}

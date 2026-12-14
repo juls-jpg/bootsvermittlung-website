@@ -307,7 +307,6 @@ const SEITE = {
           if(f.children.length)k.appendChild(f);
           if(p.text)k.appendChild(neu('p','partner-text',p.text));
           if(p.preis)k.appendChild(neu('p','boot-preis',p.preis));
-          if(p.geprueft)k.appendChild(neu('p','boot-geprueft','Siegel geprüft am '+p.geprueft));
           const a=neu('a','btn btn-dark','Boot anfragen');a.href='mailto:'+SEITE.email+'?subject='+encodeURIComponent('Anfrage: '+(p.titel||'Boot mit Siegel'));k.appendChild(a);
         }else{
           k.classList.add('ist-siegelpartner');
