@@ -34,7 +34,31 @@ const SEITE = {
 
   // Schieberegler
   const euro=n=>n.toLocaleString('de-DE')+' €';
+  const bereich=r=>{
+    const werte=r.dataset.werte.split(',').map(Number), plus=r.dataset.plus==='1', letzt=werte.length-1;
+    const [von,bis]=r.querySelectorAll('input[type="range"]'), wert=r.querySelector('output'), feld=r.querySelector('input[type="hidden"]');
+    const offen=r.querySelector('[data-offen]'), skala=r.querySelector('.regler-skala'), leer='Noch nicht gewählt';
+    [von,bis].forEach(x=>{x.min=0;x.max=letzt;x.setAttribute('aria-valuetext',leer);});
+    const betrag=i=>euro(werte[i])+(plus&&i===letzt?' und mehr':'');
+    (r.dataset.marken||'').split(',').filter(Boolean).map(Number).forEach(i=>{
+      const s=document.createElement('span'); s.textContent=euro(werte[i])+(plus&&i===letzt?'+':''); s.style.left=(i/letzt*100)+'%'; skala.appendChild(s);
+    });
+    const setze=e=>{
+      let a=+von.value, b=+bis.value;
+      if(a>b){if(e&&e.target===von){a=b;von.value=a;}else{b=a;bis.value=b;}}
+      const t=a===b?betrag(a):(plus&&b===letzt?'ab '+euro(werte[a]):euro(werte[a])+' bis '+euro(werte[b]));
+      r.style.setProperty('--p1',(a/letzt*100)+'%'); r.style.setProperty('--p2',(b/letzt*100)+'%');
+      von.style.zIndex=(a===b&&a>letzt/2)?'3':'';
+      wert.textContent=t; feld.value=t; von.setAttribute('aria-valuetext','von '+euro(werte[a])); bis.setAttribute('aria-valuetext','bis '+betrag(b)); r.classList.add('ist-gesetzt');
+    };
+    [von,bis].forEach(x=>{x.addEventListener('input',setze);x.addEventListener('change',setze);});
+    offen.addEventListener('change',()=>{
+      von.disabled=bis.disabled=offen.checked; r.classList.toggle('ist-offen',offen.checked); r.classList.remove('ist-gesetzt');
+      wert.textContent=offen.checked?'Noch offen':leer; feld.value=offen.checked?'Noch offen':''; [von,bis].forEach(x=>x.setAttribute('aria-valuetext',wert.textContent));
+    });
+  };
   document.querySelectorAll('.regler').forEach(r=>{
+    if(r.classList.contains('regler-bereich')){bereich(r);return;}
     const werte=r.dataset.werte.split(',').map(Number), plus=r.dataset.plus==='1', letzt=werte.length-1;
     const regler=r.querySelector('input[type="range"]'), wert=r.querySelector('output'), feld=r.querySelector('input[type="hidden"]');
     const offen=r.querySelector('[data-offen]'), skala=r.querySelector('.regler-skala'), leer='Noch nicht gewählt';
