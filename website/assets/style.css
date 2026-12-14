@@ -773,3 +773,12 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .pk-zeile dd{min-width:6rem}
   .pk-betrag{font-size:1.6rem}
 }
+.pr-beispiele dt small{display:block;font-size:.8rem;color:var(--text-2);opacity:.85}
+.pr-beispiele dl div{align-items:baseline}
+@media (max-width:520px){
+  .pk-zeile{gap:.7rem}
+  .pk-zeile dt{flex:1 1 0;min-width:0}
+  .pk-zeile dt::after{min-width:.6rem}
+  .pk-zeile dd{flex:0 0 46%;min-width:0}
+  .pk-betrag{font-size:1.45rem}
+}
