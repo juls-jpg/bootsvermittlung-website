@@ -732,3 +732,44 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .kopf-siegel-grafik{box-shadow:0 0 0 1px rgba(201,162,74,.35),0 12px 24px rgba(0,0,0,.35)}
 }
 @media (prefers-reduced-motion:reduce){.kopf-siegel{transition:none}.kopf-siegel:hover{transform:none}}
+
+/* Preise */
+.preise{padding:6rem 0;background:var(--segeltuch)}
+.preise-zwei{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4.5rem;align-items:start}
+.preiskarte{background:var(--weiss);border-radius:4px;box-shadow:0 1px 0 var(--linie),0 24px 50px -28px rgba(11,31,58,.35);overflow:hidden}
+.pk-kopf{background:var(--marine);color:var(--weiss);padding:1.9rem 2.4rem 1.7rem;border-bottom:3px solid var(--gold)}
+.pk-titel{font:600 2.3rem/1 var(--serif);color:var(--weiss)}
+.pk-unter{margin-top:.55rem;font-size:.93rem;color:var(--nebel)}
+.pk-liste{margin:0;padding:.6rem 2.4rem 0}
+.pk-zeile{display:flex;align-items:baseline;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--linie)}
+.pk-zeile dt{flex:1;display:flex;align-items:baseline;gap:1rem;color:var(--text)}
+.pk-zeile dt::after{content:"";flex:1;min-width:1.5rem;border-bottom:1px dotted #9AA8BC;transform:translateY(-.3em)}
+.pk-zeile dd{margin:0;text-align:right;min-width:7.5rem}
+.pk-betrag{display:block;font:600 1.85rem/1 var(--serif);font-variant-numeric:lining-nums;color:var(--marine)}
+.pk-art{display:block;margin-top:.3rem;font-size:.8rem;color:var(--messing)}
+.pk-spalten{padding:.9rem 0 .7rem}
+.pk-spalten dt,.pk-spalten dd{font-size:.82rem;font-weight:600;color:var(--text-2)}
+.pk-spalten dt::after{border-bottom:0}
+.pk-zeile:last-child{border-bottom:0}
+.pk-zeile:last-child .pk-betrag{font-size:1.45rem}
+.pk-fuss{margin:0;padding:1.1rem 2.4rem 1.6rem;font-size:.88rem;color:var(--text-2);border-top:1px solid var(--linie)}
+.preis-regeln h2{font-size:clamp(1.9rem,1.4rem + 1.3vw,2.5rem)}
+.pr-liste{list-style:none;margin:1.6rem 0 0;padding:0}
+.pr-liste li{padding:1.1rem 0;border-top:1px solid #C9D2DF}
+.pr-liste h3{font-size:1.4rem;color:var(--marine)}
+.pr-liste p{margin-top:.35rem;color:var(--text-2);font-size:.98rem}
+.pr-liste a{color:var(--marine);font-weight:600;text-decoration-color:var(--gold);text-underline-offset:4px}
+.pr-beispiele{margin-top:1.4rem;padding:1.3rem 1.5rem;background:var(--weiss);border-left:3px solid var(--gold);border-radius:0 4px 4px 0}
+.pr-beispiele-titel{font-weight:600;font-size:.9rem;color:var(--marine)}
+.pr-beispiele dl{margin:.6rem 0 0}
+.pr-beispiele dl div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;font-size:.95rem;color:var(--text-2)}
+.pr-beispiele dd{margin:0;font-weight:600;color:var(--marine);font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:860px){
+  .preise{padding:4rem 0}
+  .preise-zwei{grid-template-columns:1fr;gap:3rem}
+  .pk-kopf{padding:1.5rem 1.4rem 1.4rem}
+  .pk-liste{padding:.4rem 1.4rem 0}
+  .pk-fuss{padding:1rem 1.4rem 1.3rem}
+  .pk-zeile dd{min-width:6rem}
+  .pk-betrag{font-size:1.6rem}
+}
