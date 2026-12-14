@@ -782,3 +782,5 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .pk-zeile dd{flex:0 0 46%;min-width:0}
   .pk-betrag{font-size:1.45rem}
 }
+.pk-hinweis{margin:0;padding:1.1rem 2.4rem;background:#F6F1E4;border-top:1px solid var(--linie);font-size:.92rem;color:var(--text)}
+@media (max-width:860px){.pk-hinweis{padding:1rem 1.4rem}}
