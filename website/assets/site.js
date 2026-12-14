@@ -11,7 +11,7 @@ const SEITE = {
 /* ========================= */
 
 (function(){
-  document.querySelectorAll('[data-email]').forEach(a=>{a.href='mailto:'+SEITE.email+(a.dataset.betreff?'?subject='+encodeURIComponent(a.dataset.betreff):'');const s=a.querySelector('span');if(s)s.textContent=SEITE.email;});
+  document.querySelectorAll('[data-email]').forEach(a=>{const teile=[];if(a.dataset.betreff)teile.push('subject='+encodeURIComponent(a.dataset.betreff));if(a.dataset.text)teile.push('body='+encodeURIComponent(a.dataset.text));a.href='mailto:'+SEITE.email+(teile.length?'?'+teile.join('&'):'');const s=a.querySelector('span');if(s)s.textContent=SEITE.email;});
   document.querySelectorAll('[data-phone]').forEach(a=>{a.href='tel:'+SEITE.telefonLink;const s=a.querySelector('span');if(s)s.textContent=SEITE.telefon;});
   document.querySelectorAll('[data-jahr]').forEach(s=>s.textContent=new Date().getFullYear());
   if(!SEITE.formularZiel) document.querySelectorAll('[data-nur-mail]').forEach(el=>el.hidden=false);

@@ -680,3 +680,5 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .sp-rechner{font-size:.92rem;font-weight:600;color:var(--marine)}
 .sp-rechner:hover{color:var(--messing)}
 @media (max-width:720px){.sp-eintrag{grid-template-columns:1fr;gap:.25rem}}
+.gutachter-bewerbung{background:var(--weiss);border-top:1px solid var(--linie)}
+.gutachter-bewerbung h3{font:600 1.45rem/1.25 var(--serif);color:var(--marine);margin-bottom:1rem}
