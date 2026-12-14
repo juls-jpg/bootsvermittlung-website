@@ -796,3 +796,20 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .preis-hinweis{grid-template-columns:1fr;padding:1.8rem 1.4rem}
   .preis-hinweis .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:1.2rem}
 }
+
+/* Info-Zeichen mit Hinweis */
+.regler-titel{display:inline-flex;align-items:center;gap:.5rem}
+.info{position:relative;display:inline-flex}
+.info-knopf{display:inline-grid;place-items:center;width:1.2rem;height:1.2rem;padding:0;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--messing);font:italic 600 .85rem/1 var(--serif);cursor:help;transition:background .15s,color .15s}
+.info-knopf:hover,.info.ist-offen .info-knopf{background:var(--gold);color:var(--marine)}
+.info-knopf:focus-visible{outline:2px solid var(--marine);outline-offset:2px}
+.info-blase{position:absolute;left:-1rem;bottom:calc(100% + .7rem);z-index:20;width:max-content;max-width:min(18rem,78vw);padding:.75rem .9rem;border-radius:6px;background:var(--marine);color:#fff;font-size:.82rem;font-weight:400;line-height:1.5;box-shadow:0 12px 28px rgba(11,31,58,.28);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.info-blase::after{content:"";position:absolute;left:1.35rem;top:100%;border:6px solid transparent;border-top-color:var(--marine)}
+.info:hover .info-blase,.info:focus-within .info-blase,.info.ist-offen .info-blase{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.info-blase{transition:none}}
+@media (max-width:600px){
+  .regler-kopf{position:relative}
+  .info{position:static}
+  .info-blase{left:0;right:0;width:auto;max-width:none}
+  .info-blase::after{display:none}
+}

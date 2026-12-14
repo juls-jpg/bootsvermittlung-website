@@ -55,6 +55,18 @@ const SEITE = {
     });
   });
 
+  // Info-Zeichen: Hinweis bei Maus, Tastatur und Antippen
+  const infos=[...document.querySelectorAll('.info')];
+  const schliesse=w=>{w.classList.remove('ist-offen');w.querySelector('.info-knopf').setAttribute('aria-expanded','false');};
+  infos.forEach(w=>{
+    const k=w.querySelector('.info-knopf');
+    k.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const auf=!w.classList.contains('ist-offen');infos.forEach(schliesse);if(auf){w.classList.add('ist-offen');k.setAttribute('aria-expanded','true');}});
+  });
+  if(infos.length){
+    document.addEventListener('click',e=>infos.forEach(w=>{if(!w.contains(e.target))schliesse(w);}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')infos.forEach(schliesse);});
+  }
+
   // Fotos und Unterlagen hochladen
   const groesse=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';
   const passt=(datei,accept)=>{
