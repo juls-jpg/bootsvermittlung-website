@@ -7,6 +7,10 @@
   const ueber=gk.querySelector('.gk-ueber'), tipp=gk.querySelector('.gk-tipp');
   const liste=gk.querySelector('.gk-liste'), chips=gk.querySelector('.gk-filter'), landWahl=gk.querySelector('#gk-land');
   const landZeile=gk.querySelector('.gk-filterzeile'), zahl=gk.querySelector('.gk-zahl'), leer=gk.querySelector('.gk-leer');
+  // Liste ein- und ausklappen
+  const schalter=gk.querySelector('.gk-umschalter');
+  const klappe=auf=>{if(!schalter)return;schalter.setAttribute('aria-expanded',auf);liste.hidden=!auf;schalter.querySelector('.gk-umschalter-text').textContent=auf?'Liste ausblenden':'Liste anzeigen';};
+  if(schalter)schalter.addEventListener('click',()=>klappe(schalter.getAttribute('aria-expanded')!=='true'));
   const d=svg.dataset, W=+d.w, H=+d.h, S=+d.s, X0=+d.x0, Y1=+d.y1, RAD=Math.PI/180, F0=+d.lat0*RAD, L0=+d.lon0;
   const proj=(lat,lon)=>{
     const f=lat*RAD, l=(lon-L0)*RAD, k=Math.sqrt(2/(1+Math.sin(F0)*Math.sin(f)+Math.cos(F0)*Math.cos(f)*Math.cos(l)));
@@ -205,7 +209,7 @@
     liste.querySelectorAll('.gk-eintrag').forEach(li=>{
       const an=+li.dataset.nr===gewaehlt; li.classList.toggle('ist-gewaehlt',an);
       li.querySelector('.gk-kopf').setAttribute('aria-expanded',an); li.querySelector('.gk-details').hidden=!an;
-      if(an&&vonKarte)li.scrollIntoView({block:'nearest',behavior:ruhig?'auto':'smooth'});
+      if(an&&vonKarte){klappe(true);li.scrollIntoView({block:'nearest',behavior:ruhig?'auto':'smooth'});}
     });
     gebauteBreite=null;
     const g=daten.find(x=>x.nr===gewaehlt);
@@ -223,7 +227,7 @@
   }
 
   if(!daten.length){
-    leer.hidden=false; landZeile.hidden=true; chips.hidden=true; zahl.hidden=true; liste.hidden=true;
+    leer.hidden=false; landZeile.hidden=true; chips.hidden=true; if(schalter)schalter.hidden=true; liste.hidden=true;
   }else{
     [...new Set(daten.map(g=>g.land).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).forEach(l=>{const o=el('option',null,l);o.value=l;landWahl.appendChild(o);});
     landWahl.addEventListener('change',()=>{land=landWahl.value;filtere(true);});

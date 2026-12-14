@@ -209,8 +209,8 @@
           <select id="gk-land"><option value="">Alle Länder</option></select>
         </div>
         <div class="gk-filter" role="group" aria-label="Nach Fachgebiet filtern"></div>
-        <p class="gk-zahl" aria-live="polite"></p>
-        <ul class="gk-liste" aria-label="Gutachter"></ul>
+        <button type="button" class="gk-umschalter" aria-expanded="false" aria-controls="gk-liste"><span class="gk-zahl" aria-live="polite"></span><span class="gk-umschalter-text">Liste anzeigen</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="gk-liste" id="gk-liste" aria-label="Gutachter" hidden></ul>
         <div class="gk-leer" hidden>
           <p class="gk-leer-titel">Die Karte füllt sich gerade.</p>
           <p>Hier stehen bald alle Gutachter, mit denen ich in Europa zusammenarbeite. Bis dahin nenne ich Ihnen gern persönlich den passenden Sachverständigen für Ihr Boot, auch im Ausland.</p>

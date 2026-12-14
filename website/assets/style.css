@@ -472,8 +472,14 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .gk-filter button{padding:.5rem .95rem;border:1px solid #BFC9D6;border-radius:999px;background:var(--weiss);color:var(--text);font:500 .85rem/1.2 var(--sans);cursor:pointer}
 .gk-filter button:hover{border-color:var(--marine)}
 .gk-filter button[aria-pressed="true"]{background:var(--marine);border-color:var(--marine);color:var(--weiss)}
-.gk-zahl{margin-top:1.1rem;font-size:.85rem;color:var(--text-2)}
-.gk-liste{list-style:none;margin:.5rem 0 0;padding:0;max-height:460px;overflow:auto;border-top:1px solid var(--linie)}
+.gk-umschalter{display:flex;align-items:center;gap:.6rem;width:100%;margin-top:1.1rem;padding:.85rem .25rem;border:0;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);background:none;font:inherit;text-align:left;cursor:pointer}
+.gk-umschalter:focus-visible{outline:2px solid var(--marine);outline-offset:2px}
+.gk-zahl{flex:1;font-size:.9rem;color:var(--text-2)}
+.gk-umschalter-text{font-weight:600;font-size:.9rem;color:var(--marine)}
+.gk-umschalter svg{flex:none;width:1.1rem;height:1.1rem;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.gk-umschalter[aria-expanded="true"] svg{transform:rotate(180deg)}
+.gk-umschalter:hover .gk-umschalter-text{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.gk-liste{list-style:none;margin:0;padding:0;max-height:460px;overflow:auto}
 .gk-eintrag{border-bottom:1px solid var(--linie)}
 .gk-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:1rem .25rem;border:0;background:none;font:inherit;text-align:left;color:var(--marine);cursor:pointer}
 .gk-kopf:hover .gk-name{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
