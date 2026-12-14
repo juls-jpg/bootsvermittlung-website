@@ -715,3 +715,20 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .grundsaetze,.stufen-liste{grid-template-columns:1fr}
   .leitfaden,.standard-seite,.einordnung{padding:4.5rem 0}
 }
+
+/* Siegel je Kategorie */
+.kopf-mit-siegel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4rem;align-items:center}
+.kopf-mit-siegel>*:not(.kopf-siegel){grid-column:1}
+.kopf-mit-siegel .zurueck-link{justify-self:start}
+.kopf-siegel{grid-column:2;grid-row:1 / span 4;align-self:center;display:block;width:190px;border-radius:50%;transition:transform .25s}
+.kopf-siegel:hover{transform:rotate(-4deg) scale(1.03)}
+.kopf-siegel-grafik{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(201,162,74,.35),0 0 0 10px rgba(201,162,74,.07),0 22px 40px rgba(0,0,0,.35)}
+.sb-siegel{display:block;width:92px;height:auto;margin-bottom:1.1rem;filter:drop-shadow(0 8px 14px rgba(11,31,58,.22))}
+@media (max-width:860px){
+  .kopf-mit-siegel{column-gap:1.2rem}
+  .kopf-mit-siegel>*:not(.kopf-siegel){grid-column:1 / -1}
+  .kopf-mit-siegel .zurueck-link{grid-column:1;grid-row:1;align-self:start}
+  .kopf-siegel{grid-column:2;grid-row:1;width:96px;align-self:start}
+  .kopf-siegel-grafik{box-shadow:0 0 0 1px rgba(201,162,74,.35),0 12px 24px rgba(0,0,0,.35)}
+}
+@media (prefers-reduced-motion:reduce){.kopf-siegel{transition:none}.kopf-siegel:hover{transform:none}}
