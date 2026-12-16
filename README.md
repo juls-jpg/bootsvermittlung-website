@@ -37,6 +37,17 @@ Hauptadresse ist **meineersteyacht.de**; **haacker-bootsvermittlung.de** leitet 
 
 Bis Dezember 2026 lag die Website bei Netlify. `netlify.toml` bleibt nur so lange, bis das Netlify-Projekt gelöscht ist, und kann danach weg.
 
+## Siegel (zurzeit ausgeblendet)
+
+Seit 16.12.2026 sind alle Siegel unsichtbar, bis die Siegelkriterien und Siegelpartner feststehen. Alles Siegel-Bezogene trägt das Merkmal `data-siegel` und wird von einem Block am Ende von `website/assets/style.css` ausgeblendet: Menüpunkt und Fußzeilen-Spalte „Siegelpartner“, der Leitsatz „Qualität, besiegelt“, der Abschnitt „Siegelkriterien für meine Siegelpartner“ auf Qualitätsstandards und auf der Gutachter-Seite das Siegel im Kopf, die Siegelkriterien und die Siegelpartner. Die Seiten Siegel-Charta, Versicherung, Hersteller und Yachthäfen bleiben erhalten, sind aber nirgends verlinkt, stehen nicht in der Sitemap und tragen `noindex`.
+
+**Siegel wieder einblenden:**
+
+1. In `website/assets/style.css` den Block von „Siegel ausgeblendet“ bis „Ende Siegel ausgeblendet“ löschen. Damit erscheinen alle Siegel wieder, und der Ersatztext (`data-ohne-siegel`) verschwindet.
+2. In `siegel.html`, `versicherung.html`, `hersteller.html` und `yachthaefen.html` die Zeile mit `noindex` löschen.
+3. Die vier Seiten wieder in `website/sitemap.xml` eintragen.
+4. In `gutachter.html` den Seitentitel (`<title>` und `og:title`) wieder auf „Gutachter mit Siegel“ setzen, falls gewünscht.
+
 ## Noch offen
 
 - Impressum um die Umsatzsteuer-ID ergänzen, sobald vorhanden

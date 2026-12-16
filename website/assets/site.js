@@ -355,7 +355,10 @@ const SEITE = {
   // Leitsätze auf der Startseite
   const ls=document.querySelector('.leitsaetze');
   if(ls){
-    const saetze=[...ls.querySelectorAll('.leitsatz')], marken=[...ls.querySelectorAll('.ls-marke')];
+    // Ausgeblendete Leitsätze (z. B. data-siegel) überspringen und die Marken neu durchzählen
+    const sichtbar=e=>getComputedStyle(e).display!=='none';
+    const saetze=[...ls.querySelectorAll('.leitsatz')].filter(sichtbar), marken=[...ls.querySelectorAll('.ls-marke')].filter(sichtbar);
+    marken.forEach((m,k)=>m.setAttribute('aria-label',m.getAttribute('aria-label').replace(/^Leitsatz \d+/,'Leitsatz '+(k+1))));
     const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches, DAUER=6000;
     ls.style.setProperty('--ls-dauer',DAUER+'ms');
     // läuft von selbst; solange Maus oder Tastatur darauf ist, pausiert er und läuft danach an derselben Stelle weiter

@@ -896,3 +896,16 @@ details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
   .pkt-liste{padding:.2rem 1.3rem 0}
   .pkt-liste li{gap:1rem}
 }
+
+/* Ersatz, der nur erscheint, solange die Siegel ausgeblendet sind */
+[data-ohne-siegel]{display:none}
+
+/* ===== Siegel ausgeblendet (16.12.2026) =====
+   Bis die Siegelkriterien und Siegelpartner feststehen, sind alle Siegel unsichtbar.
+   Wieder einblenden: diesen Block bis „Ende Siegel ausgeblendet“ löschen und in den vier
+   Siegelseiten die Zeile mit „noindex“ löschen (siehe README, „Siegel wieder einblenden“). */
+[data-siegel]{display:none!important}
+.kopf-mit-siegel:has(>.kopf-siegel[data-siegel]){column-gap:0}
+span[data-ohne-siegel]{display:inline}
+a.mehr[data-ohne-siegel]{display:inline-block}
+/* ===== Ende Siegel ausgeblendet ===== */
