@@ -25,7 +25,7 @@ Die Website besteht aus einfachen HTML-Seiten ohne Baukasten und ohne Build-Schr
 
 ## Formulare
 
-Fragebogen (`fragebogen`) und Verkaufsanfrage (`verkauf`) gehen an `senden.php`. Das Skript prüft die Angaben und schickt sie als E-Mail an kontakt@haacker-bootsvermittlung.de, Fotos und Unterlagen im Anhang. Auf dem Server wird nichts gespeichert. Absender ist formular@meineersteyacht.de, „Antworten“ geht direkt an die Person, die das Formular ausgefüllt hat.
+Fragebogen (`fragebogen`) und Verkaufsanfrage (`verkauf`) gehen an `senden.php`. Das Skript prüft die Angaben und schickt sie als E-Mail an kontakt@haacker-bootsvermittlung.de, Fotos und Unterlagen im Anhang. Auf dem Server wird nichts gespeichert. Absender ist anfrage@meineersteyacht.de, „Antworten“ geht direkt an die Person, die das Formular ausgefüllt hat.
 
 Fotos werden im Browser verkleinert. Pro Anfrage: höchstens 15 Fotos und 5 Unterlagen, zusammen höchstens 7,5 MB. Ein unsichtbares Feld (`_gotcha`) hält einfache Spam-Bots ab.
 

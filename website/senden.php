@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 /* ===== Hier anpassen ===== */
 const EMPFAENGER    = 'kontakt@haacker-bootsvermittlung.de';
-const ABSENDER      = 'formular@meineersteyacht.de';   // Adresse einer Domain im Hetzner-Konto
+const ABSENDER      = 'anfrage@meineersteyacht.de';    // Adresse einer Domain im Hetzner-Konto
 const ABSENDER_NAME = 'Website meineersteyacht.de';
 const MAX_DATEIEN   = 20;                // Fotos und Unterlagen zusammen
 const MAX_DATEI     = 6 * 1048576;       // je Datei
